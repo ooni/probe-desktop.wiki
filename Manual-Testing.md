@@ -59,10 +59,14 @@ Fresh Install
 * Enable autorun again and immediately check if background task is running with the command
 `launchctl list org.ooni.probe-desktop`
 * The output should have `PID=<ooniprobe process id>`
-* To check if autorun is collecting measurements, run:
+* To check if autorun is collecting measurements, run:  
   On MacOS
   ```
   OONI_HOME=~/Library/Application\ Support/OONI\ Probe/ooni_home_autorun /Applications/OONI\ Probe.app/Contents/Resources/bin/ooniprobe list
+  ```
+  On Windows
+  ```
+  OONI_HOME=~/AppData/Roaming/OONI\ Probe/ooni_home_autorun ~/AppData/Local/Programs/ooniprobe-desktop/resources/bin/ooniprobe.exe list
   ```
 * It should show at least 8 results (4 for each time autorun was enabled)
 * Menubar -> OONI Probe -> About OONI Probe should open the about window with valid debugging information.
