@@ -40,29 +40,38 @@ Fresh Install
 * Go back to settings and enable 'Limit test duration'
 * Change duration to 180 (lowest allowed is 60, UI flash is known bug)
 * Run websites test again and confirm ETA matches duration
-* To check if autorun task is scheduled, run in terminal:
-```
-launchctl print gui/$(id -u)/org.ooni.probe-desktop
-```
-* Shows screenful of information. Confirm:
-  * `arguments` has `/path/to/ooniprobe`, `run unattended`, `--software-name=ooniprobe-desktop-unattended`
-  * `environment` has `OONI_HOME` pointing to path ending `_autorun`
-  * `run interval` is 3600
+* To check if autorun task is scheduled:
+
+  On MacOS
+  ```
+  launchctl print gui/$(id -u)/org.ooni.probe-desktop
+  ```
+  Shows screenful of information. Confirm:
+    * `arguments` has `/path/to/ooniprobe`, `run unattended`, `--software-name=ooniprobe-desktop-unattended`
+    * `environment` has `OONI_HOME` pointing to path ending `_autorun`
+    * `run interval` is 3600
+
+  On Windows
+  ```
+  Open Task Scheduler application and look for task named `org.ooni.probe-desktop`
+  ```
 * Disable 'Run tests automatically' and run the same command above to  see `Could not find service "org.ooni.probe-desktop" in domain for login:`
 * Enable autorun again and immediately check if background task is running with the command
 `launchctl list org.ooni.probe-desktop`
 * The output should have `PID=<ooniprobe process id>`
 * To check if autorun is collecting measurements, run:
-```
-OONI_HOME=~/Library/Application\ Support/OONI\ Probe/ooni_home_autorun /Applications/OONI\ Probe.app/Contents/Resources/bin/ooniprobe list
-```
+  On MacOS
+  ```
+  OONI_HOME=~/Library/Application\ Support/OONI\ Probe/ooni_home_autorun /Applications/OONI\ Probe.app/Contents/Resources/bin/ooniprobe list
+  ```
 * It should show at least 8 results (4 for each time autorun was enabled)
 * Menubar -> OONI Probe -> About OONI Probe should open the about window with valid debugging information.
-* Close all windows. App icon should stay in dock with the dot. Clicking on icon should show the dashboard again.
-* Cmd-Q to quit
+* Close all windows.
+  * On MacOS, the app icon should stay in dock with the dot. Clicking on icon should show the dashboard again. Cmd-Q to quit
+  * On Windows, app quits.
 
 Reinstall (without cleanup)
-* Move app to Bin
+* Move app to Bin / Uninstall Program
 * Install again
 * Run app again to show dashboard, not onboarding
 * Settings shows autorun disabled
